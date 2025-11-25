@@ -4,7 +4,7 @@
 - 💞️ I’m looking forward on learning everything i can using this resource
 - 📫 Reach out to me using the email : afhamali39@gmail.com
 - 😄 Pronouns: He/Him
-- ⚡ Fun fact: I enjoy playing different kind of sports
+- ⚡ Fun fact: I enjoy learning different things
 
 <!---
 Afham08/Afham08 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
