@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EARTH-08 · README preview</title>
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: dark; --bg:#0d1117; --fg:#f0f6fc; --border:#3d444d; --link:#4493f8 }
+    html[data-theme=light] { color-scheme:light; --bg:#fff; --fg:#1f2328; --border:#d1d9e0; --link:#0969da }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif }
+    nav, article { max-width:896px; margin:auto; padding:16px 32px }
+    nav { display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:14px }
+    button { padding:5px 12px; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--fg); cursor:pointer }
+    article { border:1px solid var(--border); border-radius:6px; padding:32px }
+    article[data-mobile=true] { max-width:375px; padding:16px }
+    h2 { font-size:1.5em; border-bottom:1px solid var(--border); padding-bottom:.3em }
+    h3 { font-size:1.25em }
+    h2,h3 { margin:24px 0 16px; line-height:1.25; font-weight:600 }
+    p { margin:0 0 16px }
+    hr { height:.25em; margin:24px 0; background:var(--border); border:0 }
+    img { max-width:100%; height:auto; vertical-align:middle }
+    a { color:var(--link) }
+    @media(max-width:600px) { nav,article { padding:16px } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Preview-only controls">
+    <strong>Local README preview</strong>
+    <button type="button" id="theme">Switch theme</button>
+    <button type="button" id="width" aria-pressed="false">Mobile width</button>
+  </nav>
+  <article id="readme" aria-label="Profile README">Loading README…</article>
+  <script type="module">
+    const article = document.querySelector("article");
+    const root = document.documentElement;
+    root.dataset.theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+
+    // Render the small Markdown subset used in this profile. Build DOM text nodes
+    // so punctuation and names are preserved exactly as authored.
+    function inline(parent, source) {
+      const tokens = /\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)|!\[([^\]]*)\]\(([^)]+)\)|\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)\*\*/g;
+      let end = 0;
+      for (const match of source.matchAll(tokens)) {
+        parent.append(source.slice(end, match.index));
+        const [, badge, badgePath, destination, alt, path, label, href, bold] = match;
+        const element = document.createElement(destination || href ? "a" : bold ? "strong" : "img");
+        if (destination || href) element.href = destination || href;
+        if (badge !== undefined || alt !== undefined) {
+          const image = destination ? document.createElement("img") : element;
+          image.alt = badge ?? alt;
+          image.src = "../" + (badgePath ?? path);
+          if (destination) element.append(image);
+        } else if (bold) inline(element, bold);
+        else element.textContent = label;
+        parent.append(element);
+        end = match.index + match[0].length;
+      }
+      parent.append(source.slice(end));
+    }
+
+    function syncTheme() {
+      const mobileSource = article.querySelector("picture source:first-child");
+      if (mobileSource) mobileSource.media = article.dataset.mobile === "true" ? "all" : "(max-width: 600px)";
+      const source = article.querySelector("picture source:nth-child(2)");
+      if (source) source.media = root.dataset.theme === "light" ? "all" : "not all";
+      document.querySelector("#theme").textContent = root.dataset.theme === "light" ? "Use dark theme" : "Use light theme";
+    }
+
+    document.querySelector("#theme").onclick = () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      syncTheme();
+    };
+    document.querySelector("#width").onclick = event => {
+      article.dataset.mobile = String(article.dataset.mobile !== "true");
+      event.currentTarget.setAttribute("aria-pressed", article.dataset.mobile);
+      syncTheme();
+    };
+
+    try {
+      const response = await fetch("../README.md", {cache:"no-store"});
+      if (!response.ok) throw Error("README unavailable");
+      const markdown = (await response.text()).replaceAll("\r\n", "\n").trim();
+      article.replaceChildren();
+      for (const block of markdown.split(/\n\s*\n/)) {
+        if (block.startsWith("<picture>")) {
+          const doc = new DOMParser().parseFromString(block, "text/html");
+          const picture = doc.querySelector("picture");
+          for (const [selector, attr] of [["source","srcset"],["img","src"]]) {
+            for (const el of picture.querySelectorAll(selector)) {
+              el.setAttribute(attr, "../" + el.getAttribute(attr));
+            }
+          }
+          article.append(picture);
+        } else if (block === "---") {
+          article.append(document.createElement("hr"));
+        } else {
+          const heading = block.match(/^(#{2,3}) (.*)$/);
+          const el = document.createElement(heading ? "h" + heading[1].length : "p");
+          inline(el, heading ? heading[2] : block);
+          article.append(el);
+        }
+      }
+      syncTheme();
+    } catch (error) {
+      article.textContent = "Could not load README.md. Launch the local server from the repository root as described in DESIGN.md.";
+    }
+  </script>
+</body>
+</html>

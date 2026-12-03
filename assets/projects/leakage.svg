@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 84 84" role="img">
+  <title>Signal trace</title>
+  <path d="M0 0h84v66L66 84H0z" fill="#172747"/>
+  <path d="M0 0h30l-6 7H0z" fill="#ff203e"/>
+  <path d="M25 45 40 32 54 38 69 14 80 30 96 19 M26 52h71" transform="translate(-18 9)" fill="none" stroke="#ade9ff" stroke-width="5" stroke-linejoin="round"/>
+</svg>
