@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" role="img">
+  <title>Spider emblem</title>
+  <g fill="none" stroke="#cf394c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="legs" d="m14 13-5-4-1-6m6 12-8-3-3-5m11 10-9 2-3 5m12-5-6 5-1 5"/>
+    <use href="#legs" transform="translate(32 0) scale(-1 1)"/>
+  </g>
+  <path fill="#cf394c" d="m16 7 3 3-1 3 2 4-1 5-3 4-3-4-1-5 2-4-1-3z"/>
+</svg>

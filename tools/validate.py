@@ -22,7 +22,7 @@ for asset in sorted(assets):
 for alt in re.findall(r"!\[([^\]]*)\]", readme):
     if not alt.strip():
         raise ValueError("Image has an empty description")
-sections = re.findall(r"^## (\d\d) —", readme, re.MULTILINE)
-if sections != [f"{i:02}" for i in range(1, 8)]:
-    raise ValueError("Expected seven ordered profile sections")
-print(f"Validated {len(assets)} local SVG images and seven README sections.")
+sections = re.findall(r"^## (.+)$", readme, re.MULTILINE)
+if sections != ["About Me", "Tech Stack", "Featured Projects", "Achievements", "Connect"]:
+    raise ValueError("Unexpected profile section headings")
+print(f"Validated {len(assets)} local SVG and {len(sections)} profile sections.")
