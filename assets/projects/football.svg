@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 84 84" role="img">
-  <title>Football pitch</title>
-  <path d="M0 0h84v66L66 84H0z" fill="#172747"/>
-  <path d="M0 0h30l-6 7H0z" fill="#ff203e"/>
-  <path d="M26 14h68v38H26z M60 14v38 M26 25h11v16H26 M94 25H83v16h11 M54 33a6 6 0 1 0 12 0a6 6 0 1 0-12 0" transform="translate(-18 9)" fill="none" stroke="#ade9ff" stroke-width="5" stroke-linejoin="round"/>
-</svg>
